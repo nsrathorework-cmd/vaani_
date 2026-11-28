@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a30"><title>Vaani | Two-way ISL communication</title>
+<style>
+
+:root{
+--bg:#f3f6fb;
+--card:#fff;
+--ink:#14213b;
+--muted:#66738a;
+--line:#e3e9f2;
+--navy:#101a30;
+--blue:#3858d6;
+--teal:#0d9488;
+--shadow:0 16px 42px #15284b12
+}
+
+*{
+box-sizing:border-box
+}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif
+}
+button,select,textarea{
+font:inherit
+}
+button{
+cursor:pointer
+}
+
+.wrap{
+max-width:1200px;
+margin:auto;
+padding:24px
+}
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:16px;
+margin-bottom:22px
+}
+.brand{
+display:flex;
+gap:12px;
+align-items:center
+}
+.logo{
+width:44px;
+height:44px;
+border-radius:14px;
+background:linear-gradient(135deg,#5574f1,#233d9f);
+display:grid;
+place-items:center;
+color:#fff;
+font-size:23px;
+font-weight:900
+}
+.brand h1{
+font-size:23px;
+margin:0;
+letter-spacing:-.6px
+}
+.brand p{
+margin:0;
+color:var(--muted);
+font-size:12px
+}
+.status{
+border-radius:30px;
+padding:7px 12px;
+background:#e7f8f3;
+color:#087767;
+font-size:12px;
+font-weight:800
+}
+
+.hero{
+background:linear-gradient(115deg,#101a30,#263f80);
+border-radius:23px;
+padding:28px 32px;
+color:#fff;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+box-shadow:var(--shadow);
+margin-bottom:18px
+}
+.hero .kicker{
+font-size:11px;
+color:#aebeff;
+letter-spacing:1.6px;
+text-transform:uppercase;
+font-weight:800
+}
+.hero h2{
+font-size:clamp(25px,4vw,37px);
+line-height:1.1;
+letter-spacing:-1px;
+margin:8px 0
+}
+.hero p{
+margin:0;
+color:#d4def3;
+max-width:690px
+}
+.hero .symbol{
+font-size:62px;
+color:#a9bcff
+}
+
+.tabs{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-bottom:18px
+}
+.tab{
+border:1px solid var(--line);
+background:#fff;
+border-radius:15px;
+padding:14px 17px;
+text-align:left;
+color:var(--muted);
+font-weight:800
+}
+.tab.active{
+background:#eef2ff;
+border:1.5px solid #a9b9ff;
+color:#2948bf
+}
+.tab span{
+display:block;
+font-size:11px;
+font-weight:500;
+margin-top:2px
+}
+
+.grid{
+display:grid;
+grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);
+gap:18px
+}
+.card{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:19px;
+padding:21px;
+box-shadow:var(--shadow);
+min-width:0
+}
+.card h3{
+margin:0 0 4px;
+font-size:18px
+}
+.muted{
+color:var(--muted);
+font-size:13px;
+margin:0 0 16px
+}
+.label{
+display:block;
+font-size:11px;
+text-transform:uppercase;
+letter-spacing:.8px;
+font-weight:850;
+color:#68758b;
+margin:15px 0 7px
+}
+
+.row{
+display:flex;
+gap:9px;
+align-items:center;
+flex-wrap:wrap
+}
+.btn{
+border:0;
+border-radius:11px;
+padding:10px 14px;
+font-size:13px;
+font-weight:800
+}
+.primary{
+background:var(--blue);
+color:#fff
+}
+.secondary{
+background:#e6f8f4;
+color:#087767;
+border:1px solid #c6eee4
+}
+.light{
+background:#f1f4f9;
+color:#40516c;
+border:1px solid var(--line)
+}
+.stop{
+background:#fff0f0;
+color:#b42318;
+border:1px solid #ffd4d4
+}
+.btn:disabled{
+opacity:.45;
+cursor:not-allowed
+}
+
+.select{
+border:1px solid var(--line);
+border-radius:10px;
+padding:9px 11px;
+background:#fff;
+color:var(--ink)
+}
+.camera{
+height:310px;
+background:#101a30;
+border-radius:15px;
+position:relative;
+overflow:hidden;
+display:grid;
+place-items:center;
+color:#dce6fa
+}
+.camera video,.camera canvas{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+transform:scaleX(-1)
+}
+.camera canvas{
+pointer-events:none
+}
+.camera .placeholder{
+text-align:center;
+z-index:1;
+padding:15px
+}
+.camera .placeholder b{
+display:block
+}
+.camera .placeholder small{
+color:#aebbd2
+}
+.camera.active .placeholder{
+display:none
+}
+.camera .camtag{
+position:absolute;
+z-index:2;
+left:12px;
+top:12px;
+background:#081225bd;
+color:#fff;
+padding:5px 9px;
+border-radius:20px;
+font-size:11px
+}
+
+.result{
+background:#f1f4ff;
+border:1px solid #dce4ff;
+border-radius:14px;
+padding:15px;
+margin-top:15px
+}
+.result .cap{
+font-size:10px;
+color:#6578b8;
+font-weight:900;
+letter-spacing:1px
+}
+.result .big{
+font-size:23px;
+font-weight:850;
+line-height:1.25;
+margin:7px 0;
+overflow-wrap:anywhere
+}
+.note{
+font-size:12px;
+color:#765b1b;
+background:#fff8e6;
+border:1px solid #f2e1b4;
+border-radius:11px;
+padding:11px;
+margin-top:13px
+}
+
+.quick{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:8px
+}
+.quick button{
+border:1px solid var(--line);
+background:#fff;
+border-radius:11px;
+padding:11px 8px;
+font-size:12px;
+font-weight:750;
+color:#33435e
+}
+.quick button:hover{
+border-color:#9eafff;
+background:#f6f8ff
+}
+
+.side{
+display:flex;
+flex-direction:column;
+gap:18px
+}
+.metric{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px
+}
+.metric div{
+background:#f7f9fc;
+border:1px solid var(--line);
+border-radius:12px;
+padding:12px
+}
+.metric b{
+display:block;
+font-size:20px
+}
+.metric small{
+color:var(--muted);
+font-size:11px
+}
+
+#avatarStage{
+height:360px;
+background:radial-gradient(circle at 50% 35%,#344d87,#111b32 72%);
+border-radius:15px;
+overflow:hidden;
+position:relative
+}
+#avatarStage canvas{
+width:100%;
+height:100%;
+display:block
+}
+.avatar-caption{
+position:absolute;
+left:12px;
+right:12px;
+bottom:10px;
+text-align:center;
+color:#e7edff;
+font-size:11px;
+pointer-events:none
+}
+
+textarea{
+width:100%;
+min-height:100px;
+resize:vertical;
+border:1px solid var(--line);
+border-radius:11px;
+padding:12px;
+outline:none
+}
+textarea:focus{
+border-color:#94a9ff;
+box-shadow:0 0 0 3px #3858d61a
+}
+.hint{
+font-size:11px;
+color:var(--muted);
+margin-top:7px
+}
+.hidden{
+display:none!important
+}
+.footer{
+text-align:center;
+color:#8994a7;
+font-size:11px;
+padding:22px
+}
+
+@media(max-width:850px){
+.grid{
+grid-template-columns:1fr
+}
+.hero .symbol{
+display:none
+}
+
+}
+@media(max-width:520px){
+.wrap{
+padding:14px
+}
+.tabs{
+grid-template-columns:1fr
+}
+.hero{
+padding:22px
+}
+.quick{
+grid-template-columns:repeat(2,1fr)
+}
+.camera{
+height:250px
+}
+.top{
+align-items:flex-start
+}
+.status{
+font-size:10px
+}
+
+}
+
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">व</div><div><h1>Vaani</h1><p>Two-way Indian Sign Language communication</p></div></div><div class="status" id="status">● Ready</div></header>
+<section class="hero"><div><div class="kicker">Accessible conversations, one phone</div><h2>Let every person be heard<br>and understood.</h2><p>A working hackathon prototype combining live camera hand tracking, voice input and a 3D signing-avatar demonstration.</p></div><div class="symbol">↔</div></section>
+<nav class="tabs"><button class="tab active" id="toVoice">01 · Sign → Voice<span>Person A communicates with Person B</span></button><button class="tab" id="toSign">02 · Voice → 3D Sign<span>Person B communicates with Person A</span></button></nav>
+
+<section class="grid" id="signPanel">
+<div class="card">
+<h3>Live sign input</h3><p class="muted">Start the camera to detect hand landmarks. Try the supported demo gestures in front of the camera.</p>
+<div class="row"><button class="btn primary" id="startCam">Start camera & hand tracking</button><button class="btn stop" id="stopCam" disabled>Stop camera</button><select class="select" id="cameraFacing" aria-label="Camera selection"><option value="user">Front camera</option><option value="environment">Back camera</option></select></div>
+<div class="label">Camera preview</div>
+<div class="camera" id="cameraBox"><video id="video" autoplay playsinline muted></video><canvas id="handCanvas"></canvas><div class="placeholder"><div style="font-size:38px">⌖</div><b>Camera is off</b><small>Camera permission will be requested when you start.</small></div><div class="camtag" id="camTag">HAND TRACKING OFF</div></div>
+<div class="metric" style="margin-top:12px"><div><b id="handCount">0</b><small>Hands detected</small></div><div><b id="gestureName">Waiting</b><small>Demo gesture</small></div></div>
+<div class="label">Quick test phrases</div>
+<div class="quick" id="quickSigns">
+<button data-key="hello">👋 Hello</button><button data-key="help">🆘 I need help</button><button data-key="thanks">🙏 Thank you</button><button data-key="yes">👍 Yes</button><button data-key="no">✋ No</button><button data-key="water">💧 I need water</button><button data-key="hospital">🏥 Hospital?</button><button data-key="repeat">🔁 Repeat please</button>
+</div>
+<div class="result"><div class="cap">RECOGNISED MESSAGE</div><div class="big" id="signResult">Show a supported demo gesture or tap a phrase.</div><div class="row"><button class="btn primary" id="speakSign" disabled>▶ Speak message</button><button class="btn light" id="copySign" disabled>Copy</button><select class="select" id="outputLang"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option><option value="ta-IN">Tamil</option><option value="te-IN">Telugu</option></select><span class="hint" id="voiceAvailability">Checking installed speech voices…</span></div></div>
+<div class="note"><b>Prototype scope:</b> camera hand landmarks are detected live. The built-in gesture labels are experimental demo mappings, not a validated ISL translation model. ISL includes movement, two-hand signs, facial expression and grammar; a proper model and expert-validated dataset are needed for reliable translation.</div>
+</div>
+<aside class="side">
+<div class="card"><h3>How this direction works</h3><p class="muted">Camera → hand landmarks → limited gesture demo → text → speech.</p><div class="metric"><div><b>Live</b><small>Camera feed</small></div><div><b>On-device</b><small>Landmark processing</small></div></div></div>
+<div class="card"><h3>Build status</h3><p class="muted">Core browser features are integrated into this prototype.</p><div class="hint">Camera: browser permission required<br>Hand tracking: MediaPipe Hands CDN<br>Speech: browser speech synthesis<br>Voice recognition: browser Web Speech API</div></div>
+</aside>
+</section>
+
+<section class="grid hidden" id="voicePanel">
+<div class="card"><h3>Voice input</h3><p class="muted">Speak or type a short phrase. The demo maps supported phrases to prepared avatar animations.</p>
+<div class="row"><button class="btn primary" id="listen">● Start listening</button><button class="btn stop" id="stopListen" disabled>Stop</button><select class="select" id="speechLang"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option><option value="ta-IN">Tamil</option><option value="te-IN">Telugu</option></select></div>
+<div class="label">Or type a message</div><textarea id="typed" placeholder="Try: Hello, thank you, yes, no, I need help, I need water, please repeat."></textarea>
+<div class="row" style="margin-top:10px"><button class="btn primary" id="translate">Translate to avatar demo</button><button class="btn light" id="clearText">Clear</button></div>
+<div class="result"><div class="cap">INPUT MESSAGE</div><div class="big" id="voiceResult">Waiting for speech or text…</div><div class="hint" id="glossResult">The mapped demo sign sequence will appear here.</div></div>
+<div class="note"><b>Translation limitation:</b> this version uses a small, explicit phrase-to-animation demo dictionary. It does not translate arbitrary sentences into natural ISL. Phrase sequences must be reviewed by fluent ISL users before being presented as correct translations.</div>
+</div>
+<aside class="side">
+<div class="card"><h3>3D signing avatar</h3><p class="muted">The avatar is rendered in the browser and animates the mapped demo sequence.</p><div id="avatarStage"><div class="avatar-caption" id="avatarCaption">Avatar ready · Choose a phrase to animate</div></div><div class="row" style="margin-top:12px"><button class="btn primary" id="playAnim" disabled>▶ Play sign animation</button><button class="btn light" id="resetAvatar">Reset pose</button></div><div class="hint">3D procedural character · Three.js · Predefined demo animation clips</div></div>
+<div class="card"><h3>Supported demo vocabulary</h3><div class="quick"><button class="avatarPhrase" data-text="Hello">Hello</button><button class="avatarPhrase" data-text="Thank you">Thank you</button><button class="avatarPhrase" data-text="Yes">Yes</button><button class="avatarPhrase" data-text="No">No</button><button class="avatarPhrase" data-text="I need help">I need help</button><button class="avatarPhrase" data-text="I need water">I need water</button><button class="avatarPhrase" data-text="Please repeat">Repeat</button></div></div>
+</aside>
+</section>
+<div class="footer">Vaani hackathon prototype · No account or API key required · Camera and microphone permissions remain under browser control</div>
+</div>
+
+<!-- MediaPipe Hands: landmark tracking in the browser -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+<script type="module">
+
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+
+const $=id=>document.getElementById(id);
+
+
+const status=t=>$('status').textContent='● '+t;
+
+
+const phrases={
+ hello:{en:'Hello',hi:'नमस्ते',ta:'வணக்கம்',te:'నమస్కారం',gloss:'HELLO',clip:'hello'},
+ help:{en:'I need help',hi:'मुझे मदद चाहिए',ta:'எனக்கு உதவி தேவை',te:'నాకు సహాయం కావాలి',gloss:'I · NEED · HELP',clip:'help'},
+ thanks:{en:'Thank you',hi:'धन्यवाद',ta:'நன்றி',te:'ధన్యవాదాలు',gloss:'THANK-YOU',clip:'thanks'},
+ yes:{en:'Yes',hi:'हाँ',ta:'ஆம்',te:'అవును',gloss:'YES',clip:'yes'},
+ no:{en:'No',hi:'नहीं',ta:'இல்லை',te:'కాదు',gloss:'NO',clip:'no'},
+ water:{en:'I need water',hi:'मुझे पानी चाहिए',ta:'எனக்கு தண்ணீர் வேண்டும்',te:'నాకు నీళ్లు కావాలి',gloss:'I · NEED · WATER',clip:'water'},
+ hospital:{en:'Where is the hospital?',hi:'अस्पताल कहाँ है?',ta:'மருத்துவமனை எங்கே?',te:'ఆసుపత్రి ఎక్కడ?',gloss:'HOSPITAL · WHERE',clip:'hospital'},
+ repeat:{en:'Please repeat',hi:'कृपया दोहराएँ',ta:'மீண்டும் சொல்லுங்கள்',te:'దయచేసి మళ్లీ చెప్పండి',gloss:'PLEASE · REPEAT',clip:'repeat'}
+};
+
+
+let currentKey='',stream=null,mpCamera=null,lastGesture='',recognition=null,activeClip='hello',shapeHistory=[];
+
+
+function displayPhrase(key){
+const p=phrases[key];
+if(!p)return;
+currentKey=key;
+
+const lang=$('outputLang').value;
+
+const keyMap={'en-IN':'en','hi-IN':'hi','ta-IN':'ta','te-IN':'te'};
+$('signResult').textContent=p[keyMap[lang]]||p.en;
+$('speakSign').disabled=false;
+$('copySign').disabled=false;
+status('Phrase selected');
+}
+$('quickSigns').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>displayPhrase(b.dataset.key)));
+
+function chooseVoice(locale){
+ const voices=speechSynthesis.getVoices();
+ const exact=voices.filter(v=>v.lang.toLowerCase()===locale.toLowerCase());
+ if(exact.length)return exact.find(v=>v.default)||exact[0];
+ const base=locale.split('-')[0].toLowerCase();
+ return voices.find(v=>v.lang.toLowerCase().startsWith(base+'-'))||null;
+}
+function updateVoiceStatus(){
+ const locale=$('outputLang').value,voice=chooseVoice(locale);
+ $('voiceAvailability').textContent=voice?`Voice: ${voice.name} (${voice.lang})`:`No ${locale} voice installed; fallback may sound incorrect.`;
+ $('voiceAvailability').style.color=voice?'#087767':'#9a5b10';
+}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=updateVoiceStatus;updateVoiceStatus();}
+$('outputLang').addEventListener('change',updateVoiceStatus);
+$('speakSign').onclick=()=>{
+ const p=phrases[currentKey];if(!p)return;
+ const locale=$('outputLang').value,map={'en-IN':'en','hi-IN':'hi','ta-IN':'ta','te-IN':'te'};
+ const u=new SpeechSynthesisUtterance(p[map[locale]]||p.en);u.lang=locale;
+ u.rate=(locale==='ta-IN'||locale==='te-IN')?.84:.9;u.pitch=1;
+ const voice=chooseVoice(locale);if(voice)u.voice=voice;
+ u.onerror=e=>status('Speech issue: '+e.error);
+ speechSynthesis.cancel();speechSynthesis.speak(u);
+};
+
+$('copySign').onclick=async()=>{try{await navigator.clipboard.writeText($('signResult').textContent);
+status('Copied');
+}catch{status('Clipboard unavailable');
+}};
+
+$('toVoice').onclick=()=>switchTab(false);
+$('toSign').onclick=()=>switchTab(true);
+
+
+function switchTab(voice){$('signPanel').classList.toggle('hidden',voice);
+$('voicePanel').classList.toggle('hidden',!voice);
+$('toVoice').classList.toggle('active',!voice);
+$('toSign').classList.toggle('active',voice);
+if(voice){if(!renderer)initAvatar();else resizeAvatar();}
+}
+$('startCam').onclick=startCamera;
+$('stopCam').onclick=stopCamera;
+
+async function startCamera(){
+ if(!navigator.mediaDevices?.getUserMedia){status('Camera requires HTTPS or localhost');
+return;
+}
+ if(!window.Hands||!window.Camera){status('Hand tracking library did not load — check internet');
+return;
+}
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:$('cameraFacing').value,width:1280,height:720},audio:false});
+
+  $('video').srcObject=stream;
+await $('video').play();
+$('cameraBox').classList.add('active');
+$('camTag').textContent='HAND TRACKING ACTIVE';
+$('startCam').disabled=true;
+$('stopCam').disabled=false;
+
+  
+const hands=new Hands({locateFile:file=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`});
+
+  hands.setOptions({maxNumHands:2,modelComplexity:1,minDetectionConfidence:.65,minTrackingConfidence:.6});
+
+  hands.onResults(onHandResults);
+
+  mpCamera=new Camera($('video'),{onFrame:async()=>{await hands.send({image:$('video')});
+},width:1280,height:720});
+mpCamera.start();
+status('Camera and hand tracking running');
+
+ }catch(e){status(e.name==='NotAllowedError'?'Camera permission denied':'Camera start failed');
+stopCamera();
+}
+}
+
+function stopCamera(){if(mpCamera){mpCamera.stop();
+mpCamera=null;
+}if(stream){stream.getTracks().forEach(t=>t.stop());
+stream=null;
+}$('video').srcObject=null;
+$('cameraBox').classList.remove('active');
+$('camTag').textContent='HAND TRACKING OFF';
+$('startCam').disabled=false;
+$('stopCam').disabled=true;
+$('handCount').textContent='0';
+$('gestureName').textContent='Waiting';
+
+const c=$('handCanvas').getContext('2d');
+c.clearRect(0,0,$('handCanvas').width,$('handCanvas').height);
+status('Camera stopped');
+}
+
+function onHandResults(results){
+ const canvas=$('handCanvas'),ctx=canvas.getContext('2d'),v=$('video');
+ if(canvas.width!==v.videoWidth||canvas.height!==v.videoHeight){canvas.width=v.videoWidth;canvas.height=v.videoHeight;}
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ const list=results.multiHandLandmarks||[];$('handCount').textContent=list.length;
+ list.forEach(lm=>{drawConnectors(ctx,lm,HAND_CONNECTIONS,{color:'#63e6d5',lineWidth:4});drawLandmarks(ctx,lm,{color:'#fff',lineWidth:1,radius:3});});
+ if(!list.length){$('gestureName').textContent='No hand';shapeHistory=[];lastGesture='';return;}
+ const g=classifyDemoGesture(list[0]);$('gestureName').textContent=g.label;
+ shapeHistory.push(g.id);if(shapeHistory.length>7)shapeHistory.shift();
+ const stable=mostFrequent(shapeHistory),count=shapeHistory.filter(x=>x===stable).length;
+ if(count>=5&&stable!==lastGesture){lastGesture=stable;if(g.key){displayPhrase(g.key);status('Detected '+g.label+' · demo shortcut');}else status('Detected '+g.label);}
+}
+function d2(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+function mostFrequent(a){const c={};a.forEach(x=>c[x]=(c[x]||0)+1);return Object.keys(c).sort((x,y)=>c[y]-c[x])[0]||'';}
+// Detect broad hand shapes, not linguistic ISL signs. Keep the palm facing the camera.
+function classifyDemoGesture(lm){
+ const wrist=lm[0],palm=Math.max(d2(lm[5],lm[17]),.001);
+ const defs=[{tip:8,pip:6,mcp:5},{tip:12,pip:10,mcp:9},{tip:16,pip:14,mcp:13},{tip:20,pip:18,mcp:17}];
+ const ext=defs.map(f=>d2(lm[f.tip],wrist)>d2(lm[f.pip],wrist)*1.12&&lm[f.tip].y<lm[f.pip].y-.012);
+ const n=ext.filter(Boolean).length,thumbOpen=d2(lm[4],lm[5])>palm*.70,thumbUp=lm[4].y<lm[2].y-.035;
+ if(n>=4&&thumbOpen)return{id:'open-palm',label:'Open palm',key:'hello'};
+ if(n===0&&thumbUp)return{id:'thumb-up',label:'Thumb raised',key:'yes'};
+ if(n===0)return{id:'fist',label:'Closed fist',key:'help'};
+ if(ext[0]&&!ext[1]&&!ext[2]&&!ext[3])return{id:'index',label:'Index finger extended',key:'repeat'};
+ if(ext[0]&&ext[1]&&!ext[2]&&!ext[3])return{id:'two',label:'Two fingers extended',key:'no'};
+ return{id:'other',label:'Hand detected · adjust pose',key:null};
+}
+$('translate').onclick=()=>processSpeechText($('typed').value);
+
+$('clearText').onclick=()=>{$('typed').value='';
+$('voiceResult').textContent='Waiting for speech or text…';
+$('glossResult').textContent='The mapped demo sign sequence will appear here.';
+};
+
+
+function processSpeechText(text){
+const s=text.trim();
+if(!s){status('Enter or speak a phrase first');
+return;
+}
+const lower=s.toLowerCase();
+
+let key=Object.keys(phrases).find(k=>{
+const p=phrases[k];
+return [p.en,p.gloss].some(x=>lower.includes(x.toLowerCase()))||({hello:/hello|hi\b|namaste/,help:/help|assist/,thanks:/thank/,yes:/\byes\b/,no:/\bno\b/,water:/water/,hospital:/hospital|doctor/,repeat:/repeat|again/}[k]).test(lower);
+});
+
+ $('voiceResult').textContent=s;
+if(key){activeClip=phrases[key].clip;
+$('glossResult').textContent='Mapped demo sequence: '+phrases[key].gloss;
+$('playAnim').disabled=false;
+$('avatarCaption').textContent='Ready to animate: '+phrases[key].gloss;
+status('Demo phrase mapped');
+}else{$('glossResult').textContent='No supported demo phrase found. Try one of the sample phrases.';
+$('playAnim').disabled=true;
+status('Phrase not in demo vocabulary');
+}}
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+if(SR){recognition=new SR();
+recognition.continuous=false;
+recognition.interimResults=true;
+recognition.onstart=()=>{$('listen').disabled=true;
+$('stopListen').disabled=false;
+status('Listening');
+};
+recognition.onresult=e=>{
+let s='';
+for(
+let i=e.resultIndex;i<e.results.length;i++)s+=e.results[i][0].transcript;
+$('typed').value=s;
+if(e.results[e.results.length-1].isFinal)processSpeechText(s);
+};
+recognition.onerror=e=>status('Speech input: '+e.error);
+recognition.onend=()=>{$('listen').disabled=false;
+$('stopListen').disabled=true;
+};
+$('listen').onclick=()=>{recognition.lang=$('speechLang').value;
+try{recognition.start();
+}catch{status('Already listening');
+}};
+$('stopListen').onclick=()=>recognition.stop();
+}
+else{$('listen').disabled=true;
+$('listen').title='Speech recognition is not supported in this browser';
+}
+$('playAnim').onclick=()=>playAvatarClip(activeClip);
+$('resetAvatar').onclick=()=>resetAvatar();
+
+
+// Detailed procedural 3D human-like avatar. Individual fingers are modelled and articulated.
+let scene,camera,renderer,avatar,arms={},fingerJoints={},thumbJoints={};
+function mesh(parent,geometry,mat,pos){const m=new THREE.Mesh(geometry,mat);m.position.set(...pos);m.castShadow=true;parent.add(m);return m;}
+function addFinger(hand,name,x,len,skin,spread){const root=new THREE.Group();root.position.set(x,-.22,.02);root.rotation.z=spread;hand.add(root);const parts=[];const lengths=[len*.38,len*.32,len*.30];let parent=root;lengths.forEach((L,i)=>{const pivot=new THREE.Group();pivot.position.y=i===0?0:-lengths[i-1];parent.add(pivot);mesh(pivot,new THREE.CapsuleGeometry(i===0?.034:.029,L,3,8),skin,[0,-L/2,0]);mesh(pivot,new THREE.SphereGeometry(.03,10,8),skin,[0,0,0]);parts.push(pivot);parent=pivot;});fingerJoints[name]=parts;}
+function addHand(arm,side,skin){const hand=new THREE.Group();hand.position.set(0,-.79,0);arm.add(hand);mesh(hand,new THREE.BoxGeometry(.27,.33,.105),skin,[0,-.10,.01]);mesh(hand,new THREE.SphereGeometry(.13,16,12),skin,[0,-.04,.01]);addFinger(hand,side+'-index',-.095,.30,skin,-.035);addFinger(hand,side+'-middle',-.032,.34,skin,-.01);addFinger(hand,side+'-ring',.035,.31,skin,.01);addFinger(hand,side+'-little',.095,.25,skin,.04);const thumb=new THREE.Group();thumb.position.set(side==='left'?-.13:.13,-.04,.03);thumb.rotation.z=side==='left'?.72:-.72;hand.add(thumb);mesh(thumb,new THREE.CapsuleGeometry(.04,.13,3,8),skin,[0,-.075,0]);const tip=new THREE.Group();tip.position.y=-.15;thumb.add(tip);mesh(tip,new THREE.CapsuleGeometry(.034,.11,3,8),skin,[0,-.06,0]);thumbJoints[side]=[thumb,tip];}
+function createArm(side,skin,shirt){const arm=new THREE.Group();arm.position.set(side==='left'?-.50:.50,2.05,0);avatar.add(arm);arms[side]=arm;mesh(arm,new THREE.SphereGeometry(.17,18,14),shirt,[0,0,0]);mesh(arm,new THREE.CapsuleGeometry(.125,.42,5,10),shirt,[0,-.23,0]);mesh(arm,new THREE.SphereGeometry(.105,16,12),skin,[0,-.48,0]);mesh(arm,new THREE.CapsuleGeometry(.095,.43,5,10),skin,[0,-.70,0]);addHand(arm,side,skin);}
+function initAvatar(){const host=$('avatarStage');scene=new THREE.Scene();scene.background=new THREE.Color(0x172541);camera=new THREE.PerspectiveCamera(34,host.clientWidth/host.clientHeight,.1,100);camera.position.set(0,1.45,6.8);camera.lookAt(0,1.55,0);renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(host.clientWidth,host.clientHeight);host.prepend(renderer.domElement);scene.add(new THREE.HemisphereLight(0xe6edff,0x26314a,2));const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(3,5,5);scene.add(key);const fill=new THREE.DirectionalLight(0x8daeff,.7);fill.position.set(-4,2,2);scene.add(fill);
+ const skin=new THREE.MeshStandardMaterial({color:0xb97855,roughness:.82}),skinLight=new THREE.MeshStandardMaterial({color:0xc88764,roughness:.82}),shirt=new THREE.MeshStandardMaterial({color:0x496fd0,roughness:.82}),pants=new THREE.MeshStandardMaterial({color:0x202c43,roughness:.9}),hair=new THREE.MeshStandardMaterial({color:0x211b1b,roughness:.95}),eye=new THREE.MeshStandardMaterial({color:0x171b25});avatar=new THREE.Group();scene.add(avatar);
+ [-.21,.21].forEach(x=>{mesh(avatar,new THREE.CapsuleGeometry(.145,.82,6,12),pants,[x,.66,0]);mesh(avatar,new THREE.BoxGeometry(.23,.12,.38),pants,[x,.12,.08]);});mesh(avatar,new THREE.CapsuleGeometry(.48,.82,8,16),shirt,[0,1.72,0]);mesh(avatar,new THREE.CylinderGeometry(.13,.15,.22,16),skin,[0,2.28,0]);mesh(avatar,new THREE.SphereGeometry(.39,32,24),skinLight,[0,2.76,0]);mesh(avatar,new THREE.SphereGeometry(.405,32,20,0,Math.PI*2,0,Math.PI*.58),hair,[0,2.86,-.015]);[-.405,.405].forEach(x=>mesh(avatar,new THREE.SphereGeometry(.08,14,12),skinLight,[x,2.76,0]));[-.14,.14].forEach(x=>{mesh(avatar,new THREE.SphereGeometry(.045,14,12),new THREE.MeshStandardMaterial({color:0xffffff}),[x,2.79,.345]);mesh(avatar,new THREE.SphereGeometry(.023,12,10),eye,[x,2.79,.382]);});mesh(avatar,new THREE.SphereGeometry(.045,12,10),skin,[0,2.69,.38]);mesh(avatar,new THREE.BoxGeometry(.13,.018,.025),new THREE.MeshStandardMaterial({color:0x6e302f}),[0,2.59,.36]);createArm('left',skin,shirt);createArm('right',skin,shirt);resetAvatar();animate();}
+function setHand(side,pose){['index','middle','ring','little'].forEach(name=>{const joints=fingerJoints[side+'-'+name];if(!joints)return;joints.forEach((j,i)=>{const curl=pose==='fist'?1.1:pose==='point'&&name!=='index'?1.0:.04;j.rotation.x=curl*(i===0?.85:1);});});const t=thumbJoints[side];if(t){t[0].rotation.z=pose==='fist'?(side==='left'?1.2:-1.2):(side==='left'?.72:-.72);t[1].rotation.x=pose==='fist'?.8:.04;}}
+function resetAvatar(){if(!avatar)return;arms.left.rotation.set(0,0,.12);arms.right.rotation.set(0,0,-.12);setHand('left','open');setHand('right','open');avatar.rotation.y=0;}
+function playAvatarClip(clip){if(!avatar)return;resetAvatar();$('avatarCaption').textContent='Playing illustrative '+clip+' movement';const start=performance.now(),duration=2400,token=Date.now();function frame(now){const t=Math.min((now-start)/duration,1),wave=Math.sin(t*Math.PI*5),ease=Math.sin(t*Math.PI);if(clip==='hello'){arms.right.rotation.x=-.8*ease;arms.right.rotation.z=-.45-.15*wave;setHand('right','open');}else if(clip==='thanks'){arms.right.rotation.x=-.75*ease;arms.left.rotation.x=-.35*ease;setHand('right','open');}else if(clip==='yes'){arms.right.rotation.x=-.85*ease;setHand('right','fist');}else if(clip==='no'){arms.right.rotation.x=-.75*ease;arms.right.rotation.y=.55*wave;setHand('right','point');}else{arms.right.rotation.x=-.85*ease;arms.left.rotation.x=-.45*ease;setHand('right',clip==='repeat'?'point':'open');setHand('left','open');}if(t<1)requestAnimationFrame(frame);else $('avatarCaption').textContent='Animation complete · illustrative only';}requestAnimationFrame(frame);}
+function animate(){requestAnimationFrame(animate);if(avatar)avatar.rotation.y=Math.sin(performance.now()*.00035)*.035;if(renderer)renderer.render(scene,camera);}
+function resizeAvatar(){if(!renderer||!camera)return;const host=$('avatarStage');camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight);}
+window.addEventListener('resize',resizeAvatar);
+
+document.querySelectorAll('.avatarPhrase').forEach(b=>b.onclick=()=>{
+const txt=b.dataset.text;
+$('typed').value=txt;
+processSpeechText(txt);
+});
+
+
+</script>
+</body></html>
